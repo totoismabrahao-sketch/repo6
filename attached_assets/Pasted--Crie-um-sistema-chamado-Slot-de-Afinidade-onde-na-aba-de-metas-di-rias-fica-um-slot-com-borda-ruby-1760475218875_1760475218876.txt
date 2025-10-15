@@ -1,0 +1,19 @@
+- Crie um sistema chamado Slot de Afinidade onde na aba de metas diárias fica um slot com borda ruby escuro. Quando uma meta é equipada nesse slot a borda fica ativada/brilhando vermelho. O usuário tem um slot especial onde pode colocar uma meta diária. A meta colocada no Slot de Afinidade recebe buffs como pts extra e xp extra. O slot deve permitir interação visual, mostrando qual meta está equipada e seus buffs atuais. Criar funções JS para: equipAffinitySlot(meta) → coloca uma meta no slot. unequipAffinitySlot() → remove a meta. applyAffinityBuff(meta) → aplica o efeito da meta no slot. checkEvolution(meta) → atualiza o nível/buff da meta se completada consecutivamente. Salvar o estado do Slot de Afinidade no localStorage para manter progresso entre sessões.
+- Concerte o visual do botão do bestiário pra ficar parecido com os outros botões (bordas, texto e etc)
+- Concerte a carta do Arcano não está escondendo a recompensa de pontos da meta em que a carta foi usada
+- Concerte o XP que está escrito nas metas n é o XP recebido correspondente (pois foi para 50 xp)
+- A carta do Sábio quando for selecionar as 2 cartas para boost de xp deve aparecer uma borda de seleção nas metas q o ponteiro do mouse passar por cima
+- Mude a cor da raridade das cartas para cores fora do padrão comum de cores de raridade
+- Crie uma nova raridade para as cartas: "Temporal" "Cor rosa avermelhado"
+- Concerte o bug do usuário conseguir selecionar uma meta diária quando usar a carta da Rainha (só deve poder selecionar metas semanais!)
+- Todo esse sistema tem q conversar bem com o sistema de cartas e items para q os buffs das metas não bugam ou sobreponham um ao outro.
+- Coloque um comando secreto que quando o usuário coloca ele ganha 1 de cada carta existente em seu inventário de cartas
+- Adicione as seguintes cartas:
+
+O Cronomante – Reganha a recompensa da última meta concluída (diária, semanal ou especial).
+A Serpente Dourada – Transforma uma meta aleatória em meta “Dourada”, dobrando pontos e XP, mas prazo reduzido para 12h.
+O Eco – Repete automaticamente a última meta completada com efeito reduzido (metade dos pontos).
+O Guardião Etéreo – Protege todas as metas do dia de perder sequência.
+O Caos – Embaralha todos os boosts e buffs ativos, redistribuindo aleatoriamente.
+A Luz do Amanhecer – Concluindo a meta do slot evoluído, ganha XP bônus para todas as metas do dia.
+O Forasteiro – Cria uma meta surpresa do dia que vale pontos e XP extras, depende de completar outra meta primeiro.

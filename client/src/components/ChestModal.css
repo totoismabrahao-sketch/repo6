@@ -1,0 +1,346 @@
+.chest-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.chest-modal {
+  background: var(--bg-card);
+  border: 3px solid var(--accent);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 800px;
+  padding: 2rem;
+  position: relative;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5),
+              0 0 40px rgba(59, 130, 246, 0.3);
+  animation: chestSlideIn 0.4s ease-out;
+}
+
+@keyframes chestSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.chest-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  color: var(--text-primary);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.chest-close-btn:hover {
+  background: var(--border-color);
+  transform: scale(1.1);
+}
+
+.chest-unopened {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.chest-icon-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.chest-icon {
+  color: var(--accent);
+  animation: chestFloat 3s ease-in-out infinite;
+}
+
+@keyframes chestFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.chest-sparkle {
+  position: absolute;
+  color: #fbbf24;
+  animation: sparkleFloat 2s ease-in-out infinite;
+}
+
+.chest-sparkle-1 {
+  top: -10px;
+  right: -20px;
+  animation-delay: 0s;
+}
+
+.chest-sparkle-2 {
+  bottom: 10px;
+  left: -15px;
+  animation-delay: 0.5s;
+}
+
+.chest-sparkle-3 {
+  top: 20px;
+  left: -25px;
+  animation-delay: 1s;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-10px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+.chest-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--accent), #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.chest-subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin: 0;
+}
+
+.chest-open-btn {
+  background: linear-gradient(135deg, var(--accent), #a855f7);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+  margin-top: 1rem;
+}
+
+.chest-open-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(59, 130, 246, 0.5);
+}
+
+.chest-open-btn:active {
+  transform: translateY(0);
+}
+
+.chest-revealed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.card-reveal {
+  animation: cardReveal 0.6s ease-out both;
+  transition: transform 0.3s;
+  border-radius: 16px;
+  perspective: 1000px;
+}
+
+.card-reveal:hover {
+  transform: translateY(-8px) scale(1.03);
+}
+
+.card-reveal.legendary-card .card-border {
+  animation: legendaryCardGlow 2s ease-in-out infinite;
+}
+
+@keyframes legendaryCardGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.5), 0 0 40px rgba(245, 158, 11, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.7), 0 0 60px rgba(245, 158, 11, 0.4);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+  }
+}
+
+.card-border {
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+  border: 3px solid;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.card-shine {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 70%
+  );
+  transform: rotate(45deg);
+  animation: cardShine 3s ease-in-out infinite;
+}
+
+@keyframes cardShine {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.card-rarity-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.5rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: white;
+  border-bottom-left-radius: 12px;
+  letter-spacing: 0.05em;
+  z-index: 2;
+}
+
+.card-icon-container {
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  margin: 0.5rem 0;
+  position: relative;
+  z-index: 1;
+}
+
+.card-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  z-index: 1;
+}
+
+.card-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+  z-index: 1;
+  flex: 1;
+}
+
+.chest-claim-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+  margin-top: 1rem;
+}
+
+.chest-claim-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.5);
+}
+
+.chest-claim-btn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .chest-modal {
+    padding: 1.5rem;
+  }
+
+  .chest-title {
+    font-size: 1.5rem;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chest-icon {
+    width: 80px;
+    height: 80px;
+  }
+}

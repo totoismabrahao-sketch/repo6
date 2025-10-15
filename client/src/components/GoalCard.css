@@ -1,0 +1,413 @@
+.goal-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: all 0.3s;
+  box-shadow: var(--shadow);
+}
+
+.goal-card.daily-goal {
+  border-left: 4px solid var(--accent);
+}
+
+.goal-card.weekly-goal {
+  border-left: 4px solid #f59e0b;
+}
+
+.goal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.goal-timer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.goal-timer svg {
+  flex-shrink: 0;
+}
+
+.time-bonus {
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.6);
+  }
+}
+
+.goal-text {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+  line-height: 1.4;
+}
+
+.goal-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.complete-btn {
+  background: var(--success);
+  color: white;
+}
+
+.complete-btn:hover {
+  background: #059669;
+  transform: scale(1.1);
+}
+
+.delete-btn {
+  background: var(--danger);
+  color: white;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+.goal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.goal-type {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.goal-rewards {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.goal-points {
+  background: linear-gradient(135deg, var(--accent), #60a5fa);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.goal-xp {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #a855f7;
+}
+
+.boosted-xp {
+  color: #10b981;
+}
+
+.sage-boost-badge {
+  font-size: 0.7rem;
+}
+
+.weekly-goal .goal-points {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+
+.goal-card.drag-over {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.goal-card.boosted {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(5, 150, 105, 0.05));
+  border-color: #10b981;
+}
+
+.goal-card.boosted .goal-points {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.original-points {
+  font-size: 0.7rem;
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.boosted-points {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.used-item-badge {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(16, 185, 129, 0.1);
+  border: 2px solid;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.item-badge-icon {
+  font-size: 1rem;
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+.goal-card.affinity-slot {
+  border: 3px solid #991b1b;
+  box-shadow: 0 0 20px rgba(153, 27, 27, 0.4);
+  background: linear-gradient(135deg, rgba(153, 27, 27, 0.1), rgba(220, 38, 38, 0.05));
+}
+
+.goal-card.affinity-slot.active {
+  border-color: #dc2626;
+  box-shadow: 0 0 30px rgba(220, 38, 38, 0.6);
+  animation: rubyGlow 2s ease-in-out infinite;
+}
+
+@keyframes rubyGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(153, 27, 27, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(220, 38, 38, 0.8);
+  }
+}
+
+.goal-card.sage-selectable:hover {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+  cursor: pointer;
+}
+
+.goal-card.sage-selected {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.1);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+}
+
+.goal-card.golden-goal {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 193, 7, 0.1));
+  border: 3px solid #ffd700;
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+  animation: goldenGlow 2s ease-in-out infinite;
+}
+
+.goal-card.golden-goal .goal-points {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+  color: #1a1a1a;
+  font-weight: 700;
+}
+
+.goal-card.golden-goal .goal-timer {
+  background: rgba(255, 215, 0, 0.2);
+  color: #b8860b;
+}
+
+@keyframes goldenGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(255, 215, 0, 0.8);
+  }
+}
+
+.goal-card.thorn-goal {
+  background: linear-gradient(135deg, rgba(148, 163, 184, 0.15), rgba(100, 116, 139, 0.1));
+  border: 3px solid #94a3b8;
+  box-shadow: 0 0 25px rgba(148, 163, 184, 0.6);
+  animation: thornPulse 2s ease-in-out infinite;
+  position: relative;
+}
+
+.goal-card.thorn-goal .goal-points {
+  background: linear-gradient(135deg, #64748b, #94a3b8);
+  color: white;
+  font-weight: 700;
+}
+
+.goal-card.thorn-goal .goal-timer {
+  background: rgba(148, 163, 184, 0.2);
+  color: #64748b;
+}
+
+@keyframes thornPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(148, 163, 184, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(148, 163, 184, 0.8);
+  }
+}
+
+.goal-card.frozen-goal {
+  background: linear-gradient(135deg, rgba(147, 197, 253, 0.15), rgba(191, 219, 254, 0.1));
+  border: 3px solid #60a5fa;
+  box-shadow: 0 0 25px rgba(96, 165, 250, 0.6);
+  animation: frozenPulse 3s ease-in-out infinite;
+  position: relative;
+}
+
+.goal-card.frozen-goal .goal-timer {
+  background: rgba(147, 197, 253, 0.3);
+  color: #1e40af;
+  font-weight: 700;
+}
+
+.goal-card.frozen-goal .goal-timer::before {
+  content: '❄️ ';
+}
+
+@keyframes frozenPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(96, 165, 250, 0.9);
+  }
+}
+
+.goal-card.shadow-flame-goal {
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.2), rgba(88, 28, 135, 0.15));
+  border: 3px solid;
+  border-image: linear-gradient(135deg, #000000, #581c87, #000000) 1;
+  box-shadow: 0 0 30px rgba(88, 28, 135, 0.7), 0 0 50px rgba(0, 0, 0, 0.4);
+  animation: shadowFlameGlow 2s ease-in-out infinite;
+  position: relative;
+}
+
+.goal-card.shadow-flame-goal .goal-points {
+  background: linear-gradient(135deg, #000000, #581c87);
+  color: #e879f9;
+  font-weight: 700;
+}
+
+.goal-card.shadow-flame-goal .goal-timer {
+  background: rgba(88, 28, 135, 0.2);
+  color: #e879f9;
+  border: 1px solid rgba(88, 28, 135, 0.4);
+}
+
+@keyframes shadowFlameGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(88, 28, 135, 0.5), 0 0 30px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(88, 28, 135, 0.9), 0 0 60px rgba(0, 0, 0, 0.6);
+  }
+}
+
+.goal-card.crimson-goal {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(239, 68, 68, 0.1));
+  border: 3px solid #dc2626;
+  box-shadow: 0 0 25px rgba(220, 38, 38, 0.6);
+  animation: crimsonPulse 2s ease-in-out infinite;
+  position: relative;
+}
+
+.goal-card.crimson-goal::after {
+  content: '❤️‍🔥';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.2rem;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.goal-card.crimson-goal .goal-points {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: white;
+  font-weight: 700;
+}
+
+@keyframes crimsonPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 45px rgba(220, 38, 38, 0.9);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+}

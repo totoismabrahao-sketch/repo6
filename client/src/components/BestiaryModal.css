@@ -1,0 +1,171 @@
+.bestiary-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  padding: 1rem;
+}
+
+.bestiary-modal {
+  background: var(--bg-card);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 1200px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-color);
+}
+
+.bestiary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.bestiary-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.bestiary-subtitle {
+  color: var(--text-secondary);
+  margin: 0.5rem 0 0 0;
+  font-size: 0.95rem;
+}
+
+.bestiary-progress-bar {
+  height: 8px;
+  background: var(--bg-secondary);
+  margin: 0 2rem;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bestiary-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6, #d946ef);
+  transition: width 0.3s ease;
+}
+
+.bestiary-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+.bestiary-rarity-section {
+  margin-bottom: 2rem;
+}
+
+.bestiary-rarity-section:last-child {
+  margin-bottom: 0;
+}
+
+.bestiary-rarity-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.bestiary-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.bestiary-card {
+  background: var(--bg-secondary);
+  border: 2px solid;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.bestiary-card.discovered {
+  cursor: default;
+}
+
+.bestiary-card.discovered:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.bestiary-card.locked {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+.bestiary-card-icon {
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.locked-icon {
+  color: var(--text-secondary);
+}
+
+.bestiary-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.bestiary-card-desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0 0 1rem 0;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.bestiary-card-rarity {
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.locked-rarity {
+  background: #64748b;
+}
+
+@media (max-width: 768px) {
+  .bestiary-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+  
+  .bestiary-card {
+    padding: 1rem;
+  }
+  
+  .bestiary-card-desc {
+    font-size: 0.8rem;
+  }
+}
